@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', sans-serif, cursive; /* Fonte elegante */
+  background: linear-gradient(135deg, #fce4ec, #ffffff, #fff9c4); /* Gradiente rosa-branco-dourado */
+  background-attachment: fixed;
+  color: #ad1457;
+  overflow-x: hidden;
+}
+
+/* Fundo com corações sutis (opcional, via CSS) */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle, rgba(255, 192, 203, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Animações personalizadas */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.glow {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
