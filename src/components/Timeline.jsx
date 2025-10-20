@@ -32,7 +32,16 @@ function Timeline({ onNext }) {
     title: 'Hoje e Sempre', 
     desc: 'O amor continua crescendo, e cada dia juntos é um novo capítulo da nossa história.', 
     icon: <FaCalendarAlt /> 
-  }
+  },
+  { 
+    year: 2026, 
+    title: 'O que sera? ', 
+    desc: '???', 
+    icon: <FaCalendarAlt /> 
+  },
+
+
+
   ];
 
   return (
@@ -64,9 +73,9 @@ function Timeline({ onNext }) {
       <motion.button
         whileHover={{ scale: 1.1 }}
         onClick={onNext}
-        className="mt-8 bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-full transition duration-300"
+        className="mt-8 bg-gradient-to-r from-pink-600 to-pink-800 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:opacity-90 transition duration-300"
       >
-        Próximo
+        Continuar 
       </motion.button>
     </div>
   );

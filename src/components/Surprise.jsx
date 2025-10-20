@@ -5,7 +5,7 @@ function Surprise() {
 
   const handleClick = () => {
     setShowAnimation(true);
-    setTimeout(() => setShowAnimation(false), 3000);
+    setTimeout(() => setShowAnimation(false), 5000);
   };
 
   return (

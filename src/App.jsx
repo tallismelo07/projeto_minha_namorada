@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaHeart, FaCalendar, FaImages, FaEnvelope, FaQuestion, FaClock, FaGift } from "react-icons/fa";
+import { FaHeart, FaCalendar, FaImages, FaEnvelope, /* FaQuestion, */ FaClock, FaGift } from "react-icons/fa";
 import Header from './components/Header';
 import Timeline from './components/Timeline';
 import Gallery from './components/Gallery';
 import Letter from './components/Letter';
-import Quiz from './components/Quiz';
+// import Quiz from './components/Quiz'; // Quiz desativado temporariamente
 import Future from './components/Future';
 import Surprise from './components/Surprise';
 
@@ -16,8 +16,9 @@ function App() {
     header: <Header onNext={() => setCurrentSection('timeline')} />,
     timeline: <Timeline onNext={() => setCurrentSection('gallery')} />,
     gallery: <Gallery onNext={() => setCurrentSection('letter')} />,
-    letter: <Letter onNext={() => setCurrentSection('quiz')} />,
-    quiz: <Quiz onNext={() => setCurrentSection('future')} />,
+    // pula o quiz, vai direto pra future
+    letter: <Letter onNext={() => setCurrentSection('future')} />,
+    // quiz: <Quiz onNext={() => setCurrentSection('future')} />, // desativado
     future: <Future onNext={() => setCurrentSection('surprise')} />,
     surprise: <Surprise />,
   };
@@ -27,7 +28,7 @@ function App() {
     { key: 'timeline', icon: <FaCalendar />, label: 'Linha do Tempo' },
     { key: 'gallery', icon: <FaImages />, label: 'Galeria' },
     { key: 'letter', icon: <FaEnvelope />, label: 'Carta' },
-    { key: 'quiz', icon: <FaQuestion />, label: 'Quiz' },
+    // { key: 'quiz', icon: <FaQuestion />, label: 'Quiz' }, // desativado
     { key: 'future', icon: <FaClock />, label: 'Futuro' },
     { key: 'surprise', icon: <FaGift />, label: 'Surpresa' },
   ];

@@ -1,16 +1,7 @@
 import { useState, useEffect } from "react";
-import Confetti from "react-confetti"; // precisa instalar: npm install react-confetti
+import Confetti from "react-confetti"; // npm install react-confetti
 
 function AnniversaryClocks({ onNext }) {
-  const [elapsedTime, setElapsedTime] = useState({
-    years: 0,
-    months: 0,
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
-
   const [countdown, setCountdown] = useState({
     days: "00",
     hours: "00",
@@ -20,43 +11,28 @@ function AnniversaryClocks({ onNext }) {
 
   const [celebration, setCelebration] = useState(false);
 
-  const fourYearsDate = new Date("2025-10-15T00:00:00"); // 4 anos de namoro
-  const fiveYearsDate = new Date("2026-10-15T00:00:00"); // 5 anos de namoro
+  const fiveYearsDate = new Date("2026-10-15T00:00:00");
 
   useEffect(() => {
     const interval = setInterval(() => {
       const now = new Date();
+      let diff = fiveYearsDate - now;
 
-      // --- RELÓGIO DE TEMPO PASSADO (desde 4 anos de namoro) ---
-      let diffElapsed = now - fourYearsDate;
-      const years = Math.floor(diffElapsed / (1000 * 60 * 60 * 24 * 365));
-      diffElapsed -= years * (1000 * 60 * 60 * 24 * 365);
-      const months = Math.floor(diffElapsed / (1000 * 60 * 60 * 24 * 30));
-      diffElapsed -= months * (1000 * 60 * 60 * 24 * 30);
-      const days = Math.floor(diffElapsed / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diffElapsed % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((diffElapsed % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diffElapsed % (1000 * 60)) / 1000);
-
-      setElapsedTime({ years, months, days, hours, minutes, seconds });
-
-      // --- CONTADOR PARA 5 ANOS ---
-      let diffCountdown = fiveYearsDate - now;
-      if (diffCountdown <= 0) {
-        diffCountdown = 0;
-        setCelebration(true); // ativa confete e frase feliz
+      if (diff <= 0) {
+        diff = 0;
+        setCelebration(true);
       }
 
-      const cdDays = Math.floor(diffCountdown / (1000 * 60 * 60 * 24));
-      const cdHours = Math.floor((diffCountdown % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const cdMinutes = Math.floor((diffCountdown % (1000 * 60 * 60)) / (1000 * 60));
-      const cdSeconds = Math.floor((diffCountdown % (1000 * 60)) / 1000);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
       setCountdown({
-        days: String(cdDays).padStart(2, "0"),
-        hours: String(cdHours).padStart(2, "0"),
-        minutes: String(cdMinutes).padStart(2, "0"),
-        seconds: String(cdSeconds).padStart(2, "0"),
+        days: String(days).padStart(2, "0"),
+        hours: String(hours).padStart(2, "0"),
+        minutes: String(minutes).padStart(2, "0"),
+        seconds: String(seconds).padStart(2, "0"),
       });
     }, 1000);
 
@@ -64,81 +40,65 @@ function AnniversaryClocks({ onNext }) {
   }, []);
 
   return (
-    <div className="max-w-4xl mx-auto text-center p-6 space-y-12 relative">
+    <div className="max-w-3xl mx-auto text-center p-6 relative">
       {celebration && <Confetti width={window.innerWidth} height={window.innerHeight} />}
 
-      {/* Relógio desde 4 anos de namoro */}
-      <div className="bg-white p-8 rounded-xl shadow-xl">
-        <h2 className="text-4xl font-extrabold text-pink-500 mb-4">
-          Desde 4 anos de namoro
-        </h2>
-        <div className="grid grid-cols-6 gap-4 mb-4">
-          <div>
-            <span className="text-3xl font-bold">{elapsedTime.years}</span>
-            <div className="text-sm text-gray-500">Anos</div>
+      {!celebration ? (
+        <div className="bg-white p-8 rounded-2xl shadow-xl">
+          <h2 className="text-4xl font-extrabold text-purple-500 mb-6">
+            Até completarmos 5 anos 💞
+          </h2>
+
+          <div className="grid grid-cols-4 gap-6 mb-6">
+            <div>
+              <span className="text-5xl font-bold text-purple-500">{countdown.days}</span>
+              <div className="text-sm text-gray-500">Dias</div>
+            </div>
+            <div>
+              <span className="text-5xl font-bold text-purple-500">{countdown.hours}</span>
+              <div className="text-sm text-gray-500">Horas</div>
+            </div>
+            <div>
+              <span className="text-5xl font-bold text-purple-500">{countdown.minutes}</span>
+              <div className="text-sm text-gray-500">Min</div>
+            </div>
+            <div>
+              <span className="text-5xl font-bold text-purple-500">{countdown.seconds}</span>
+              <div className="text-sm text-gray-500">Seg</div>
+            </div>
           </div>
-          <div>
-            <span className="text-3xl font-bold">{elapsedTime.months}</span>
-            <div className="text-sm text-gray-500">Meses</div>
-          </div>
-          <div>
-            <span className="text-3xl font-bold">{elapsedTime.days}</span>
-            <div className="text-sm text-gray-500">Dias</div>
-          </div>
-          <div>
-            <span className="text-3xl font-bold">{elapsedTime.hours}</span>
-            <div className="text-sm text-gray-500">Horas</div>
-          </div>
-          <div>
-            <span className="text-3xl font-bold">{elapsedTime.minutes}</span>
-            <div className="text-sm text-gray-500">Min</div>
-          </div>
-          <div>
-            <span className="text-3xl font-bold">{elapsedTime.seconds}</span>
-            <div className="text-sm text-gray-500">Seg</div>
-          </div>
-        </div>
-        {celebration ? (
-          <p className="text-green-500 font-bold text-xl">
-            🎉 Feliz 5 anos de namoro! Que venha o casamento! 💍
+
+          <p className="text-purple-400 italic text-lg mb-6">
+            Contando os segundos para o nosso 5º ano juntos! 💖
           </p>
-        ) : (
-          <p className="text-pink-400 italic">Cada segundo contigo é eterno. 💖</p>
-        )}
-      </div>
 
-      {/* Contador regressivo para 5 anos */}
-      <div className="bg-white p-8 rounded-xl shadow-xl">
-        <h2 className="text-4xl font-extrabold text-purple-500 mb-4">
-          Até completarmos 5 anos
-        </h2>
-        <div className="grid grid-cols-4 gap-4 mb-4">
-          <div>
-            <span className="text-4xl font-bold text-purple-500">{countdown.days}</span>
-            <div className="text-sm text-gray-500">Dias</div>
-          </div>
-          <div>
-            <span className="text-4xl font-bold text-purple-500">{countdown.hours}</span>
-            <div className="text-sm text-gray-500">Horas</div>
-          </div>
-          <div>
-            <span className="text-4xl font-bold text-purple-500">{countdown.minutes}</span>
-            <div className="text-sm text-gray-500">Min</div>
-          </div>
-          <div>
-            <span className="text-4xl font-bold text-purple-500">{countdown.seconds}</span>
-            <div className="text-sm text-gray-500">Seg</div>
-          </div>
+          {/* BOTÃO CONTINUAR */}
+          <button
+            onClick={onNext}
+            className="mt-4 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold px-8 py-3 rounded-full shadow-md transition-transform transform hover:scale-105"
+          >
+            Continuar 💫
+          </button>
         </div>
-        <p className="text-purple-400 italic">Contando os dias para nosso 5º ano! 💖</p>
-      </div>
+      ) : (
+        <div className="bg-white p-10 rounded-2xl shadow-xl animate-bounce">
+          <h2 className="text-5xl font-extrabold text-pink-500 mb-4">
+            🎉 5 anos de namoro 🎉
+          </h2>
+          <p className="text-2xl text-gray-700 font-semibold mb-2">
+            Obrigado por tudo, meu amor.
+          </p>
+          <p className="text-3xl text-pink-600 font-bold mb-6">Te amo ❤️</p>
 
-      <button
-        onClick={onNext}
-        className="mt-4 bg-pink-500 hover:bg-pink-600 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-lg transition duration-300"
-      >
-        Próximo
-      </button>
+          {/* BOTÃO CONTINUAR DEPOIS DA CELEBRAÇÃO */}
+          <button
+            onClick={onNext}
+            className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold px-8 py-3 rounded-full shadow-md transition-transform transform hover:scale-105"
+          >
+            Continuar 💫
+          </button>
+        </div>
+      )}
     </div>
   );
 }
