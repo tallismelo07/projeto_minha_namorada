@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaHeart, FaCalendar, FaImages, FaEnvelope, /* FaQuestion, */ FaClock, FaGift } from "react-icons/fa";
+import { FaHeart, FaCalendar, FaImages, FaEnvelope, FaClock, FaGift, FaUsers } from "react-icons/fa"; // Adicionei FaUsers para a social
 import Header from './components/Header';
 import Timeline from './components/Timeline';
 import Gallery from './components/Gallery';
+import SocialGallery from './components/SocialGallery';
 import Letter from './components/Letter';
 // import Quiz from './components/Quiz'; // Quiz desativado temporariamente
 import Future from './components/Future';
@@ -15,8 +16,8 @@ function App() {
   const sections = {
     header: <Header onNext={() => setCurrentSection('timeline')} />,
     timeline: <Timeline onNext={() => setCurrentSection('gallery')} />,
-    gallery: <Gallery onNext={() => setCurrentSection('letter')} />,
-    // pula o quiz, vai direto pra future
+    gallery: <Gallery onNext={() => setCurrentSection('social')} />, // Galeria original
+    social: <SocialGallery onNext={() => setCurrentSection('letter')} />, // Galeria social
     letter: <Letter onNext={() => setCurrentSection('future')} />,
     // quiz: <Quiz onNext={() => setCurrentSection('future')} />, // desativado
     future: <Future onNext={() => setCurrentSection('surprise')} />,
@@ -26,7 +27,8 @@ function App() {
   const navItems = [
     { key: 'header', icon: <FaHeart />, label: 'Início' },
     { key: 'timeline', icon: <FaCalendar />, label: 'Linha do Tempo' },
-    { key: 'gallery', icon: <FaImages />, label: 'Galeria' },
+    { key: 'gallery', icon: <FaImages />, label: 'Galeria' }, // Galeria original
+    { key: 'social', icon: <FaUsers />, label: 'Rede do Casal' }, // Galeria social, ícone diferente
     { key: 'letter', icon: <FaEnvelope />, label: 'Carta' },
     // { key: 'quiz', icon: <FaQuestion />, label: 'Quiz' }, // desativado
     { key: 'future', icon: <FaClock />, label: 'Futuro' },

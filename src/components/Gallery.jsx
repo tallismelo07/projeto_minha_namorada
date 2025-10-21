@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { FaChevronLeft, FaChevronRight, FaHeart } from 'react-icons/fa';
 
 import foto1 from "../assets/fotos/amor1.png";
 import foto2 from "../assets/fotos/amor2.png";
@@ -17,6 +17,8 @@ import video2 from "../assets/videos/amor2.mp4";
 
 function Gallery({ onNext }) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [likes, setLikes] = useState(0);
+  const [heartActive, setHeartActive] = useState(false);
 
   const items = [
     { type: 'image', src: foto1, caption: 'Nossas saídas juntos, como momemoramos né.' },
@@ -32,16 +34,22 @@ function Gallery({ onNext }) {
     { type: 'image', src: foto9, caption: 'Essa aqui só nós mesmo viu 😂' },
   ];
 
+  const handleLike = () => {
+    setLikes(likes + 1);
+    setHeartActive(true);
+    setTimeout(() => setHeartActive(false), 600);
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="w-full max-w-4xl text-center"
+      className="flex flex-col items-center justify-center w-full min-h-screen text-center px-4"
     >
-      <h2 className="text-3xl md:text-4xl font-bold mb-8 text-pink-600">Galeria de Memórias</h2>
+      <h2 className="text-3xl md:text-4xl font-bold mb-6 text-pink-600">Galeria de Memórias</h2>
 
-      <div className="mb-4">
+      <div className="mb-4 w-full flex flex-col items-center justify-center">
         {items[currentIndex].type === 'image' ? (
           <motion.img
             key={currentIndex}
@@ -50,49 +58,68 @@ function Gallery({ onNext }) {
             transition={{ duration: 0.3 }}
             src={items[currentIndex].src}
             alt="Memória"
-            className="w-full h-75 object-cover rounded-lg shadow-md mx-auto"
+            className="max-h-[400px] md:max-h-[500px] w-auto mx-auto rounded-2xl shadow-lg object-contain"
             loading="lazy"
           />
         ) : (
-          <video controls className="w-full h-64 rounded-lg shadow-md">
+          <video
+            controls
+            className="max-h-[400px] md:max-h-[500px] w-auto mx-auto rounded-2xl shadow-lg object-contain"
+          >
             <source src={items[currentIndex].src} type="video/mp4" />
           </video>
         )}
-        <p className="mt-2 text-gray-700">{items[currentIndex].caption}</p>
+        <p className="mt-4 text-gray-700">{items[currentIndex].caption}</p>
       </div>
 
-      {/* Botões coloridos sólidos */}
-      <div className="flex justify-between mt-10 items-center">
+      {/* Botões um abaixo do outro */}
+      <div className="flex flex-col items-center space-y-4 mt-6">
         <motion.button
-          whileHover={{ scale: 1.1 }}
+          whileHover={{ scale: 1.05 }}
           onClick={() => setCurrentIndex((prev) => (prev > 0 ? prev - 1 : items.length - 1))}
-          className="bg-gradient-to-r from-pink-500 to-pink-700 text-white px-5 py-2 rounded-full flex items-center space-x-2 shadow-lg hover:opacity-90 transition duration-300"
+          className="bg-gradient-to-r from-pink-500 to-pink-700 text-white px-6 py-2 rounded-full flex items-center justify-center space-x-2 shadow-lg hover:opacity-90 transition duration-300 w-48"
         >
           <FaChevronLeft />
           <span>Anterior</span>
         </motion.button>
 
-        <motion.div
-          className="bg-gradient-to-r from-pink-500 to-pink-700 text-white px-10 py-3 rounded-full font-semibold shadow-lg hover:opacity-90 transition duration-300"
-        >
-          <span>Eu te amo 💖</span>
-        </motion.div>
-
         <motion.button
-          whileHover={{ scale: 1.1 }}
+          whileHover={{ scale: 1.05 }}
           onClick={() => setCurrentIndex((prev) => (prev < items.length - 1 ? prev + 1 : 0))}
-          className="bg-gradient-to-r from-pink-500 to-pink-700 text-white px-5 py-2 rounded-full flex items-center space-x-2 shadow-lg hover:opacity-90 transition duration-300"
+          className="bg-gradient-to-r from-pink-500 to-pink-700 text-white px-6 py-2 rounded-full flex items-center justify-center space-x-2 shadow-lg hover:opacity-90 transition duration-300 w-48"
         >
           <span>Próximo</span>
           <FaChevronRight />
         </motion.button>
-      </div>
+
+      <motion.button
+            whileHover={{ scale: 1.1 }}
+            onClick={handleLike}
+            className="relative bg-gradient-to-r from-pink-600 to-pink-800 text-white px-2 py-2 rounded-full font-semibold shadow-lg hover:opacity-90 transition duration-300 w-40 flex items-center justify-center space-x-2"
+          >
+            <span>Eu te amo</span>
+            <FaHeart className="text-red-400" />
+          </motion.button>
+        </div>
+
+          {/* Animação de corações */}
+          {heartActive && (
+            <motion.div
+              className="absolute inset-0 flex justify-center items-center pointer-events-none"
+              initial={{ opacity: 1, y: 0 }}
+              animate={{ opacity: 0, y: -100 }}
+              transition={{ duration: 1 }}
+            >
+              <FaHeart className="text-red-500 text-6xl drop-shadow-lg" />
+            </motion.div>
+          )}
+
 
       {/* Botão Continuar */}
       <motion.button
         whileHover={{ scale: 1.05 }}
         onClick={onNext}
-        className="mt-8 bg-gradient-to-r from-pink-600 to-pink-800 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:opacity-90 transition duration-300"
+        className="mt-10 bg-gradient-to-r from-pink-600 to-pink-800 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:opacity-90 transition duration-300"
       >
         Continuar
       </motion.button>
